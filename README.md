@@ -1,0 +1,58 @@
+# Pharma Sales & Growth Analytics
+
+A Streamlit dashboard for exploring pharmaceutical commercial sales, profitability, regional performance, and explainable investment opportunities. It starts with deterministic synthetic data covering 2021–2025 and also accepts CSV uploads.
+
+## Run locally with uv
+
+Install [uv](https://docs.astral.sh/uv/), clone the repository, and run:
+
+```bash
+uv sync
+uv run streamlit run app.py
+```
+
+`uv sync` uses the checked-in `uv.lock` file to recreate the project environment with the resolved dependency versions.
+
+Run the automated analytics checks with:
+
+```bash
+uv run pytest -q
+```
+
+## Run locally with pip
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+To include the automated test dependency:
+
+```bash
+pip install -r requirements-dev.txt
+pytest -q
+```
+
+## Included screens
+
+- Executive Overview: KPI cards and separate tabs for five-year trends, product sales, regional performance, and profit/loss.
+- Product & Regional Analysis: product summary plus separate regional heatmap, revenue/margin, product trend, and channel tabs.
+- Growth Opportunities: explainable opportunity ranking, three-year projection, risk/impact view, and investment mix.
+- Data Explorer: filtered records and CSV download.
+
+## Upload schema
+
+CSV uploads must include:
+
+```text
+date, drug, category, region, channel, units_sold, unit_price, revenue,
+cogs, marketing_cost, distribution_cost, operating_cost
+```
+
+The app derives gross and net profit. Dates should use ISO format such as `2025-01-01`.
+
+## Recommendation approach
+
+The investment score combines revenue growth, net margin, revenue scale, and demand stability. The recommendations are transparent decision-support signals. They should be reviewed alongside manufacturing capacity, patent position, regulatory constraints, and supply availability before real investment decisions.
