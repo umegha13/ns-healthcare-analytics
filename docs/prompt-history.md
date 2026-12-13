@@ -157,6 +157,19 @@ The revised visual mockup was produced, but a cloud Figma file was not created b
 
 No GitHub remote was configured or pushed during this work.
 
+## 7. Sidebar radio-label correction
+
+### Prompt
+
+> Correct the text displayed next to the radio buttons under Dashboard Controls.
+
+### Result
+
+- Added explicit high-contrast text styling and full opacity for sidebar radio labels.
+- Updated deprecated Streamlit responsive-width arguments to the current `width="stretch"` API.
+- Confirmed all three analytics tests pass.
+- Confirmed the Streamlit application test can read all four dashboard navigation labels.
+
 ## Reproducing the environment
 
 After cloning the repository:

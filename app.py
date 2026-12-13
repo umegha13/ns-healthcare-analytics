@@ -51,6 +51,15 @@ def inject_styles() -> None:
         }
         .stApp { background: var(--canvas); }
         [data-testid="stSidebar"] { background: #eef4f7; }
+        [data-testid="stSidebar"] [role="radiogroup"] label,
+        [data-testid="stSidebar"] [role="radiogroup"] label p,
+        [data-testid="stSidebar"] [role="radiogroup"] label span {
+            color: var(--ink) !important;
+            opacity: 1 !important;
+        }
+        [data-testid="stSidebar"] [role="radiogroup"] label {
+            font-weight: 600;
+        }
         [data-testid="stSidebar"] h1,
         [data-testid="stSidebar"] h2,
         [data-testid="stSidebar"] h3 { color: var(--navy); }
@@ -146,13 +155,13 @@ def render_executive_overview(data) -> None:
         ["5-Year Trend", "Sales by Drug", "Regional Performance", "Profit & Loss"]
     )
     with trend:
-        st.plotly_chart(trend_chart(data), use_container_width=True)
+        st.plotly_chart(trend_chart(data), width="stretch")
     with drug:
-        st.plotly_chart(sales_by_drug_chart(data), use_container_width=True)
+        st.plotly_chart(sales_by_drug_chart(data), width="stretch")
     with region:
-        st.plotly_chart(regional_performance_chart(data), use_container_width=True)
+        st.plotly_chart(regional_performance_chart(data), width="stretch")
     with pnl:
-        st.plotly_chart(profit_loss_chart(data), use_container_width=True)
+        st.plotly_chart(profit_loss_chart(data), width="stretch")
 
 
 def render_product_analysis(data) -> None:
@@ -185,7 +194,7 @@ def render_product_analysis(data) -> None:
                 "Margin": "{:.1f}%",
             }
         ),
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 
@@ -193,13 +202,13 @@ def render_product_analysis(data) -> None:
         ["Regional Heatmap", "Revenue vs. Margin", "Product Trends", "Channel Mix"]
     )
     with heatmap:
-        st.plotly_chart(regional_heatmap(data), use_container_width=True)
+        st.plotly_chart(regional_heatmap(data), width="stretch")
     with margin:
-        st.plotly_chart(revenue_margin_chart(data), use_container_width=True)
+        st.plotly_chart(revenue_margin_chart(data), width="stretch")
     with product:
-        st.plotly_chart(trend_chart(data, group="drug"), use_container_width=True)
+        st.plotly_chart(trend_chart(data, group="drug"), width="stretch")
     with channel:
-        st.plotly_chart(channel_mix_chart(data), use_container_width=True)
+        st.plotly_chart(channel_mix_chart(data), width="stretch")
 
 
 def render_growth_opportunities(data) -> None:
@@ -231,22 +240,22 @@ def render_growth_opportunities(data) -> None:
         ["Revenue Projection", "Risk / Impact", "Investment Mix"]
     )
     with forecast_tab:
-        st.plotly_chart(revenue_projection_chart(projection), use_container_width=True)
+        st.plotly_chart(revenue_projection_chart(projection), width="stretch")
     with risk_tab:
-        st.plotly_chart(revenue_margin_chart(data, show_risk=True), use_container_width=True)
+        st.plotly_chart(revenue_margin_chart(data, show_risk=True), width="stretch")
     with mix_tab:
-        st.plotly_chart(investment_mix_chart(recommendations), use_container_width=True)
+        st.plotly_chart(investment_mix_chart(recommendations), width="stretch")
 
     st.subheader("Recommendation details")
     export = recommendations.copy()
     export["reasons"] = export["reasons"].apply(lambda values: "; ".join(values))
-    st.dataframe(export, use_container_width=True, hide_index=True)
+    st.dataframe(export, width="stretch", hide_index=True)
 
 
 def render_data_explorer(data) -> None:
     st.markdown('<h2 class="section-title">Data Explorer</h2>', unsafe_allow_html=True)
     st.write(f"{len(data):,} filtered records")
-    st.dataframe(data, use_container_width=True, hide_index=True)
+    st.dataframe(data, width="stretch", hide_index=True)
     st.download_button(
         "Download filtered data",
         data.to_csv(index=False).encode("utf-8"),
