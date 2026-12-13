@@ -170,6 +170,19 @@ No GitHub remote was configured or pushed during this work.
 - Confirmed all three analytics tests pass.
 - Confirmed the Streamlit application test can read all four dashboard navigation labels.
 
+## 8. Main heading and KPI contrast correction
+
+### Prompt
+
+> Correct the very light headings, KPI labels, and KPI values in the main view.
+
+### Result
+
+- Added explicit high-contrast navy styling for main section headings.
+- Added dark, full-opacity styling for KPI labels and values.
+- Preserved semantic green/red coloring for KPI changes.
+- Confirmed all four KPI cards render and all automated tests pass.
+
 ## Reproducing the environment
 
 After cloning the repository:

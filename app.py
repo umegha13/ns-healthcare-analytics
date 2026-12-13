@@ -73,13 +73,34 @@ def inject_styles() -> None:
         }
         .app-header h1 { margin: 0; font-size: 2rem; }
         .app-header p { margin: .3rem 0 0; opacity: .88; }
-        .section-title { color: var(--navy); margin: .25rem 0 .7rem; }
+        .section-title {
+            color: var(--navy) !important;
+            opacity: 1 !important;
+            margin: .25rem 0 .7rem;
+            font-weight: 750;
+        }
         div[data-testid="stMetric"] {
             background: var(--panel);
             border: 1px solid var(--border);
             padding: .8rem 1rem;
             border-radius: 12px;
             box-shadow: 0 3px 12px rgba(26, 57, 78, .05);
+        }
+        div[data-testid="stMetric"] [data-testid="stMetricLabel"],
+        div[data-testid="stMetric"] [data-testid="stMetricLabel"] p {
+            color: #3f5060 !important;
+            opacity: 1 !important;
+            font-weight: 650 !important;
+        }
+        div[data-testid="stMetric"] [data-testid="stMetricValue"],
+        div[data-testid="stMetric"] [data-testid="stMetricValue"] > div {
+            color: #102a43 !important;
+            opacity: 1 !important;
+            font-weight: 750 !important;
+        }
+        div[data-testid="stMetric"] [data-testid="stMetricDelta"] {
+            opacity: 1 !important;
+            font-weight: 650 !important;
         }
         button[data-baseweb="tab"] { font-weight: 650; }
         .recommendation-card {
