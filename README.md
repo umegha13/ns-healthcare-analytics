@@ -2,6 +2,8 @@
 
 A Streamlit dashboard for exploring pharmaceutical commercial sales, profitability, regional performance, and explainable investment opportunities. It starts with deterministic synthetic data covering 2021–2025 and also accepts CSV uploads.
 
+The prompts and design decisions used to create the project are recorded in [`docs/prompt-history.md`](docs/prompt-history.md).
+
 ## Run locally with uv
 
 Install [uv](https://docs.astral.sh/uv/), clone the repository, and run:
