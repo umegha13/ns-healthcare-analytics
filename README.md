@@ -2,7 +2,7 @@
 
 NS Healthcare helps make critical medicines accessible across markets. This Streamlit dashboard gives its commercial teams clear sales, profitability, regional performance, and growth insights for informed investment planning.
 
-The application includes deterministic sample data covering 2021–2025 and also accepts CSV uploads.
+The application includes 69,120 deterministic sample transactions covering 2021–2025 and also accepts CSV uploads. The sample spans eight products, six regions, four sales channels, and multiple transactions per monthly commercial segment.
 
 The prompts and design decisions used to create the project are recorded in [`docs/prompt-history.md`](docs/prompt-history.md).
 
@@ -45,6 +45,7 @@ pytest -q
 - Product & Regional Analysis: product summary plus separate regional heatmap, revenue/margin, product trend, and channel tabs.
 - Growth Opportunities: explainable opportunity ranking, three-year projection, risk/impact view, and investment mix.
 - Data Explorer: filtered records and CSV download.
+- Full sample dataset: downloadable from the dashboard sidebar.
 
 ## Upload schema
 

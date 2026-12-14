@@ -390,7 +390,7 @@ def main() -> None:
     with st.sidebar:
         uploaded = st.file_uploader("Upload sales CSV", type=["csv"])
         st.download_button(
-            "Download sample CSV",
+            "Download full sample CSV",
             sample_csv(),
             file_name="pharma_sales_sample.csv",
             mime="text/csv",
@@ -415,7 +415,7 @@ def main() -> None:
 
     if uploaded is None:
         st.caption(
-            f"Showing reproducible sample commercial data for {DATA_YEARS[0]}–{DATA_YEARS[-1]}."
+            f"Showing {len(raw_data):,} reproducible sample transactions for {DATA_YEARS[0]}–{DATA_YEARS[-1]}."
         )
 
     if page == "Executive Overview":

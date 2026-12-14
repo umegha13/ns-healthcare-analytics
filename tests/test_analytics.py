@@ -3,12 +3,28 @@ from pharma_dashboard.analytics import (
     calculate_kpis,
     forecast_revenue,
 )
-from pharma_dashboard.data import generate_sample_sales
+from pharma_dashboard.data import (
+    CHANNELS,
+    DATA_YEARS,
+    DRUGS,
+    REGIONS,
+    TRANSACTIONS_PER_SEGMENT,
+    generate_sample_sales,
+)
 
 
 def test_generated_data_and_kpis_are_valid():
     data = generate_sample_sales()
-    assert len(data) == 60 * 4 * 4 * 3
+    expected_rows = (
+        len(DATA_YEARS)
+        * 12
+        * len(DRUGS)
+        * len(REGIONS)
+        * len(CHANNELS)
+        * TRANSACTIONS_PER_SEGMENT
+    )
+    assert len(data) == expected_rows == 69_120
+    assert data["transaction_id"].is_unique
     assert data["date"].dt.year.nunique() == 5
     assert (data["revenue"] > 0).all()
 
@@ -20,7 +36,7 @@ def test_generated_data_and_kpis_are_valid():
 
 def test_recommendations_are_ranked_and_explained():
     recommendations = build_investment_recommendations(generate_sample_sales())
-    assert len(recommendations) == 16
+    assert len(recommendations) == len(DRUGS) * len(REGIONS)
     assert recommendations["score"].between(0, 100).all()
     assert recommendations["score"].is_monotonic_decreasing
     assert recommendations["reasons"].apply(len).eq(3).all()

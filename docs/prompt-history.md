@@ -243,6 +243,20 @@ No GitHub remote was configured or pushed during this work.
 - Replaced development-data terminology across the UI, documentation, code identifiers, and tests with sample-data terminology.
 - Renamed the project package metadata to `ns-healthcare-analytics`.
 
+## 14. Expanded sample dataset
+
+### Prompt
+
+> Create a bigger dataset.
+
+### Result
+
+- Expanded the generated dataset from 2,880 monthly segment records to 69,120 dated transactions.
+- Increased coverage to eight products, six regions, and four sales channels.
+- Added six transactions per monthly product-region-channel segment and unique NS Healthcare transaction IDs.
+- Made the complete dataset downloadable from the sidebar.
+- Updated automated tests to validate the larger dataset size and transaction-ID uniqueness.
+
 ## Reproducing the environment
 
 After cloning the repository:
