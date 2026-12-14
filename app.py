@@ -114,25 +114,39 @@ def inject_styles() -> None:
             opacity: 1 !important;
             font-weight: 550 !important;
         }
+        [data-testid="stTabs"] button[role="tab"],
         button[data-baseweb="tab"] {
-            color: #526474 !important;
+            color: #263746 !important;
+            -webkit-text-fill-color: #263746 !important;
             opacity: 1 !important;
             font-weight: 650 !important;
         }
-        button[data-baseweb="tab"] p,
-        button[data-baseweb="tab"] span {
+        [data-testid="stTabs"] button[role="tab"] *,
+        button[data-baseweb="tab"] * {
             color: inherit !important;
+            -webkit-text-fill-color: inherit !important;
             opacity: 1 !important;
             font-weight: inherit !important;
         }
-        button[data-baseweb="tab"][aria-selected="false"] {
-            color: #526474 !important;
+        [data-testid="stTabs"] button[role="tab"][aria-selected="false"],
+        [data-testid="stTabs"] button[role="tab"][aria-selected="false"] *,
+        button[data-baseweb="tab"][aria-selected="false"],
+        button[data-baseweb="tab"][aria-selected="false"] * {
+            color: #263746 !important;
+            -webkit-text-fill-color: #263746 !important;
+            opacity: 1 !important;
         }
-        button[data-baseweb="tab"][aria-selected="true"] {
+        [data-testid="stTabs"] button[role="tab"][aria-selected="true"],
+        [data-testid="stTabs"] button[role="tab"][aria-selected="true"] *,
+        button[data-baseweb="tab"][aria-selected="true"],
+        button[data-baseweb="tab"][aria-selected="true"] * {
             color: #087f75 !important;
+            -webkit-text-fill-color: #087f75 !important;
         }
+        [data-testid="stTabs"] button[role="tab"]:hover,
         button[data-baseweb="tab"]:hover {
             color: var(--navy) !important;
+            -webkit-text-fill-color: var(--navy) !important;
             background: #e7f3f3 !important;
         }
         [data-baseweb="tab-highlight"] {
@@ -193,13 +207,33 @@ def render_kpis(data) -> None:
     kpis = calculate_kpis(data)
     cols = st.columns(4)
     metrics = [
-        ("Revenue", money(kpis["revenue"]), f'{kpis["revenue_growth"]:+.1f}% YoY'),
-        ("Gross Profit", money(kpis["gross_profit"]), f'{kpis["gross_margin"]:.1f}% margin'),
-        ("Net Profit / Loss", money(kpis["net_profit"]), f'{kpis["profit_growth"]:+.1f}% YoY'),
-        ("Net Profit Margin", f'{kpis["net_margin"]:.1f}%', f'{kpis["margin_change"]:+.1f} pp YoY'),
+        (
+            "Revenue",
+            money(kpis["revenue"]),
+            f'{kpis["revenue_growth"]:+.1f}% YoY',
+            "Total revenue for the latest year in the current filters. For synthetic data, revenue equals units sold × unit price.",
+        ),
+        (
+            "Gross Profit",
+            money(kpis["gross_profit"]),
+            f'{kpis["gross_margin"]:.1f}% margin',
+            "Gross Profit = Revenue − Cost of Goods Sold (COGS), calculated for the latest year in the current filters.",
+        ),
+        (
+            "Net Profit / Loss",
+            money(kpis["net_profit"]),
+            f'{kpis["profit_growth"]:+.1f}% YoY',
+            "Net Profit/Loss = Gross Profit − Marketing Cost − Distribution Cost − Operating Cost.",
+        ),
+        (
+            "Net Profit Margin",
+            f'{kpis["net_margin"]:.1f}%',
+            f'{kpis["margin_change"]:+.1f} pp YoY',
+            "Net Profit Margin = Net Profit/Loss ÷ Revenue × 100 for the latest year in the current filters.",
+        ),
     ]
-    for column, (label, value, delta) in zip(cols, metrics):
-        column.metric(label, value, delta)
+    for column, (label, value, delta, help_text) in zip(cols, metrics):
+        column.metric(label, value, delta, help=help_text)
 
 
 def render_executive_overview(data) -> None:

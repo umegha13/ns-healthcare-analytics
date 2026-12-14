@@ -218,6 +218,18 @@ No GitHub remote was configured or pushed during this work.
 - Added accessible text colors for active, inactive, and hovered chart tabs.
 - Changed the active-tab indicator from the inherited red theme color to the dashboard's teal accent.
 
+## 12. Stronger inactive tabs and KPI calculation help
+
+### Prompt
+
+> Make inactive tabs darker and add informative calculation icons to the revenue and profitability KPIs.
+
+### Result
+
+- Applied dark text and text-fill colors to inactive tab buttons and every nested tab-label element.
+- Added an explicit light Streamlit theme with dark text and teal controls so browser dark-mode preferences cannot fade labels.
+- Added tooltip icons explaining the calculation and time scope of Revenue, Gross Profit, Net Profit/Loss, and Net Profit Margin.
+
 ## Reproducing the environment
 
 After cloning the repository:
