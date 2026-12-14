@@ -195,6 +195,17 @@ No GitHub remote was configured or pushed during this work.
 - Added high-contrast plotted text for the revenue/margin and risk/impact charts.
 - Added an automated test covering the contrast configuration of all 11 charts.
 
+## 10. Growth opportunity subheading contrast correction
+
+### Prompt
+
+> Correct the light-colored investment-options and recommendation-details labels in Growth Opportunities.
+
+### Result
+
+- Added explicit high-contrast navy styling for main-view Streamlit subheadings.
+- Applied full opacity and heavier font weight to improve readability.
+
 ## Reproducing the environment
 
 After cloning the repository:

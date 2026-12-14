@@ -79,6 +79,12 @@ def inject_styles() -> None:
             margin: .25rem 0 .7rem;
             font-weight: 750;
         }
+        [data-testid="stMain"] [data-testid="stHeading"] h3,
+        [data-testid="stMain"] h3 {
+            color: var(--navy) !important;
+            opacity: 1 !important;
+            font-weight: 750 !important;
+        }
         div[data-testid="stMetric"] {
             background: var(--panel);
             border: 1px solid var(--border);
