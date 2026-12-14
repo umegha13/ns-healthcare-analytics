@@ -183,6 +183,18 @@ No GitHub remote was configured or pushed during this work.
 - Preserved semantic green/red coloring for KPI changes.
 - Confirmed all four KPI cards render and all automated tests pass.
 
+## 9. Chart legend and label contrast correction
+
+### Prompt
+
+> Apply the same contrast correction to graph legends and labels.
+
+### Result
+
+- Added explicit dark colors for chart titles, legend text, axes, ticks, color bars, annotations, and hover labels.
+- Added high-contrast plotted text for the revenue/margin and risk/impact charts.
+- Added an automated test covering the contrast configuration of all 11 charts.
+
 ## Reproducing the environment
 
 After cloning the repository:

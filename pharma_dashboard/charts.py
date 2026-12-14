@@ -10,24 +10,51 @@ NAVY = "#123f66"
 TEAL = "#16a89b"
 LIGHT_TEAL = "#70d1c7"
 RED = "#d95c5c"
+INK = "#17212b"
+LABEL = "#34495a"
 PALETTE = [NAVY, TEAL, LIGHT_TEAL, "#7b9db5", "#9bd7c8"]
 
 
 def _style(figure: go.Figure, title: str) -> go.Figure:
     figure.update_layout(
         title=title,
-        title_font=dict(size=20, color="#17212b"),
+        title_font=dict(size=20, color=INK),
         paper_bgcolor="white",
         plot_bgcolor="white",
-        font=dict(family="Arial, sans-serif", color="#273643"),
+        font=dict(family="Arial, sans-serif", size=13, color=LABEL),
         colorway=PALETTE,
         margin=dict(l=35, r=25, t=65, b=35),
         height=520,
         legend_title_text="",
-        hoverlabel=dict(bgcolor="white"),
+        legend=dict(
+            font=dict(color=INK, size=13),
+            title_font=dict(color=INK, size=13),
+        ),
+        hoverlabel=dict(
+            bgcolor="white",
+            bordercolor="#c7d4dd",
+            font=dict(color=INK, size=13),
+        ),
     )
-    figure.update_xaxes(showgrid=False, linecolor="#d9e3ea")
-    figure.update_yaxes(gridcolor="#e8eef2", zeroline=False)
+    figure.update_xaxes(
+        showgrid=False,
+        linecolor="#d9e3ea",
+        tickfont=dict(color=LABEL, size=12),
+        title_font=dict(color=INK, size=13),
+    )
+    figure.update_yaxes(
+        gridcolor="#e8eef2",
+        zeroline=False,
+        tickfont=dict(color=LABEL, size=12),
+        title_font=dict(color=INK, size=13),
+    )
+    figure.update_coloraxes(
+        colorbar=dict(
+            tickfont=dict(color=LABEL, size=12),
+            title=dict(font=dict(color=INK, size=13)),
+        )
+    )
+    figure.update_annotations(font=dict(color=INK))
     return figure
 
 
@@ -118,11 +145,11 @@ def revenue_margin_chart(data: pd.DataFrame, show_risk: bool = False) -> go.Figu
         volatility = monthly.groupby("drug")["revenue"].agg(lambda x: x.pct_change().std() * 100).rename("risk")
         grouped = grouped.merge(volatility, on="drug", how="left")
         figure = px.scatter(grouped, x="risk", y="revenue", size="revenue", color="drug", text="drug")
-        figure.update_traces(textposition="top center")
+        figure.update_traces(textposition="top center", textfont=dict(color=INK, size=12))
         return _style(figure, "Risk / Impact Matrix")
 
     figure = px.scatter(grouped, x="revenue", y="margin", size="units", color="drug", text="drug")
-    figure.update_traces(textposition="top center")
+    figure.update_traces(textposition="top center", textfont=dict(color=INK, size=12))
     figure.update_xaxes(tickprefix="$", tickformat="~s")
     figure.update_yaxes(ticksuffix="%")
     return _style(figure, "Revenue vs. Net Margin")
