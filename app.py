@@ -23,13 +23,13 @@ from pharma_dashboard.charts import (
 from pharma_dashboard.data import (
     DATA_YEARS,
     EXPECTED_COLUMNS,
-    generate_synthetic_sales,
+    generate_sample_sales,
     sample_csv,
 )
 
 
 st.set_page_config(
-    page_title="Pharma Sales & Growth Analytics",
+    page_title="NS Healthcare | Sales & Growth Analytics",
     page_icon="📈",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -179,8 +179,8 @@ def inject_styles() -> None:
 
 
 @st.cache_data(show_spinner=False)
-def load_synthetic_data():
-    return generate_synthetic_sales()
+def load_sample_data():
+    return generate_sample_sales()
 
 
 def money(value: float) -> str:
@@ -195,8 +195,8 @@ def render_header() -> None:
     st.markdown(
         """
         <div class="app-header">
-          <h1>Pharma Sales &amp; Growth Analytics</h1>
-          <p>Commercial decision support for sales performance, profitability, and investment planning.</p>
+          <h1>NS Healthcare</h1>
+          <p>NS Healthcare helps make critical medicines accessible across markets. This dashboard gives its commercial teams clear sales, profitability, and growth insights for informed investment planning.</p>
         </div>
         """,
         unsafe_allow_html=True,
@@ -211,7 +211,7 @@ def render_kpis(data) -> None:
             "Revenue",
             money(kpis["revenue"]),
             f'{kpis["revenue_growth"]:+.1f}% YoY',
-            "Total revenue for the latest year in the current filters. For synthetic data, revenue equals units sold × unit price.",
+            "Total revenue for the latest year in the current filters. For generated sample data, revenue equals units sold × unit price.",
         ),
         (
             "Gross Profit",
@@ -304,7 +304,7 @@ def render_product_analysis(data) -> None:
 def render_growth_opportunities(data) -> None:
     st.markdown('<h2 class="section-title">Growth Opportunities</h2>', unsafe_allow_html=True)
     st.markdown(
-        '<div class="notice">Recommendations are explainable decision-support signals based on synthetic commercial data—not medical or financial advice.</div>',
+        '<div class="notice">Recommendations are explainable commercial decision-support signals and should be reviewed alongside operational and market context.</div>',
         unsafe_allow_html=True,
     )
 
@@ -397,7 +397,7 @@ def main() -> None:
         )
 
     try:
-        raw_data = prepare_sales_data(uploaded) if uploaded else load_synthetic_data()
+        raw_data = prepare_sales_data(uploaded) if uploaded else load_sample_data()
     except ValueError as error:
         st.error(str(error))
         st.info("Required columns: " + ", ".join(EXPECTED_COLUMNS))
@@ -415,7 +415,7 @@ def main() -> None:
 
     if uploaded is None:
         st.caption(
-            f"Showing reproducible synthetic commercial data for {DATA_YEARS[0]}–{DATA_YEARS[-1]}."
+            f"Showing reproducible sample commercial data for {DATA_YEARS[0]}–{DATA_YEARS[-1]}."
         )
 
     if page == "Executive Overview":

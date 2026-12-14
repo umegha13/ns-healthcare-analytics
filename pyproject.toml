@@ -1,7 +1,7 @@
 [project]
-name = "pharma-sales-growth-dashboard"
+name = "ns-healthcare-analytics"
 version = "0.1.0"
-description = "Streamlit dashboard for pharmaceutical sales, profitability, and growth analysis."
+description = "NS Healthcare dashboard for pharmaceutical sales, profitability, and growth analysis."
 readme = "README.md"
 requires-python = ">=3.11,<3.12"
 dependencies = [

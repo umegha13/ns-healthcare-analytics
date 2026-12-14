@@ -12,11 +12,11 @@ from pharma_dashboard.charts import (
     sales_by_drug_chart,
     trend_chart,
 )
-from pharma_dashboard.data import generate_synthetic_sales
+from pharma_dashboard.data import generate_sample_sales
 
 
 def test_all_charts_use_high_contrast_labels_and_legends():
-    data = generate_synthetic_sales()
+    data = generate_sample_sales()
     recommendations = build_investment_recommendations(data)
     projection = forecast_revenue(data)
     figures = [

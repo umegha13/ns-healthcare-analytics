@@ -44,7 +44,7 @@ CHANNELS = {
 }
 
 
-def generate_synthetic_sales(seed: int = 41) -> pd.DataFrame:
+def generate_sample_sales(seed: int = 41) -> pd.DataFrame:
     """Create deterministic monthly commercial sales for five complete years."""
     rng = np.random.default_rng(seed)
     rows: list[dict] = []
@@ -99,5 +99,5 @@ def generate_synthetic_sales(seed: int = 41) -> pd.DataFrame:
 
 def sample_csv() -> bytes:
     buffer = StringIO()
-    generate_synthetic_sales().head(120).to_csv(buffer, index=False)
+    generate_sample_sales().head(120).to_csv(buffer, index=False)
     return buffer.getvalue().encode("utf-8")

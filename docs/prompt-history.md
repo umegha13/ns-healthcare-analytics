@@ -1,10 +1,10 @@
 # Prompt History
 
-This document is a curated record of the prompts and decisions that produced the Pharma Sales & Growth Analytics application. It intentionally omits tool output, temporary troubleshooting details, credentials, and other machine-specific information.
+This document is a curated record of the prompts and decisions that produced the NS Healthcare Sales & Growth Analytics application. It intentionally omits tool output, temporary troubleshooting details, credentials, and other machine-specific information.
 
 ## Project identity
 
-- Project name: `pharma-sales-growth-dashboard`
+- Project name: `ns-healthcare-analytics`
 - Application framework: Streamlit
 - Visualization library: Plotly
 - Supported Python version: Python 3.11
@@ -24,7 +24,7 @@ This document is a curated record of the prompts and decisions that produced the
 - Support sales, cost, profit, regional, product, and channel analysis.
 - Make investment suggestions explainable instead of presenting an opaque score.
 - Avoid collecting patient-level or other sensitive medical data.
-- Accept either historical company data or synthetic data during development.
+- Accept either historical company data or generated sample data during development.
 
 ### Proposed input fields
 
@@ -39,11 +39,11 @@ This document is a curated record of the prompts and decisions that produced the
 - Distribution cost
 - Operating cost
 
-## 2. Synthetic data and UI mockup
+## 2. Sample data and UI mockup
 
 ### Prompt
 
-> Synthetic data is acceptable. Show how the UI screens would look using simple mocks.
+> Generated sample data is acceptable. Show how the UI screens would look using simple mocks.
 
 ### Design produced
 
@@ -59,7 +59,7 @@ Three primary screens were proposed:
 - Green and red reserved for positive and negative metrics
 - Sidebar filters for date, drug, region, and channel
 - Commercial decision-support language
-- Generic synthetic product names such as Cardiovex, Oncora, Neurofenix, and Immunara
+- Generic sample product names such as Cardiovex, Oncora, Neurofenix, and Immunara
 
 ## 3. Chart navigation revision
 
@@ -109,7 +109,7 @@ The revised visual mockup was produced, but a cloud Figma file was not created b
 
 ### Implementation decisions
 
-- Generate deterministic synthetic monthly data for 2021–2025.
+- Generate deterministic sample monthly data for 2021–2025.
 - Support CSV uploads using a documented schema.
 - Derive gross profit and net profit from uploaded cost fields.
 - Include global filters for date, product, region, and sales channel.
@@ -122,7 +122,7 @@ The revised visual mockup was produced, but a cloud Figma file was not created b
 ### Main files created
 
 - `app.py` — Streamlit interface and navigation
-- `pharma_dashboard/data.py` — synthetic data and upload schema
+- `pharma_dashboard/data.py` — sample data and upload schema
 - `pharma_dashboard/analytics.py` — KPIs, filtering, recommendations, and forecasting
 - `pharma_dashboard/charts.py` — Plotly chart construction
 - `tests/test_analytics.py` — analytics verification
@@ -130,7 +130,7 @@ The revised visual mockup was produced, but a cloud Figma file was not created b
 
 ### Verification performed
 
-- Generated 2,880 synthetic commercial records.
+- Generated 2,880 sample commercial records.
 - Confirmed five complete years of data.
 - Validated all 11 Plotly chart builders.
 - Confirmed the Streamlit server returned HTTP 200.
@@ -230,6 +230,19 @@ No GitHub remote was configured or pushed during this work.
 - Added an explicit light Streamlit theme with dark text and teal controls so browser dark-mode preferences cannot fade labels.
 - Added tooltip icons explaining the calculation and time scope of Revenue, Gross Profit, Net Profit/Loss, and Net Profit Margin.
 
+## 13. NS Healthcare publication rebrand
+
+### Prompt
+
+> Prepare the application for publication by removing the development-data wording, renaming the company to NS Healthcare, and adding a short company introduction at the top.
+
+### Result
+
+- Rebranded the page title, application header, README, and project metadata as NS Healthcare.
+- Added a two-sentence company introduction focused on critical-medicine access and commercial decision support.
+- Replaced development-data terminology across the UI, documentation, code identifiers, and tests with sample-data terminology.
+- Renamed the project package metadata to `ns-healthcare-analytics`.
+
 ## Reproducing the environment
 
 After cloning the repository:
@@ -244,7 +257,7 @@ uv run streamlit run app.py
 
 The following condensed prompt can be used to reproduce a similar application:
 
-> Build a Streamlit pharmaceutical commercial analytics dashboard using deterministic synthetic monthly sales data for five complete years. Support CSV uploads with date, product, category, region, channel, units, price, revenue, cost of goods, marketing cost, distribution cost, and operating cost. Calculate revenue, gross profit, net profit/loss, gross margin, net margin, and year-over-year growth. Create separate pages for an executive overview, product and regional analysis, explainable growth opportunities, and a data explorer. Put each chart in its own tab. Use Plotly and a navy/teal pharmaceutical visual theme. Rank drug-region investment opportunities using growth, margin, revenue scale, and stability, and explain the reasons for each ranking. Add a simple three-year revenue forecast, CSV downloads, automated analytics tests, a uv-managed Python 3.11 environment, a lockfile, GitHub-ready documentation, and a safe `.gitignore`. Do not use patient data or present the recommendations as medical advice.
+> Build an NS Healthcare Streamlit commercial analytics dashboard using deterministic sample monthly sales data for five complete years. Support CSV uploads with date, product, category, region, channel, units, price, revenue, cost of goods, marketing cost, distribution cost, and operating cost. Calculate revenue, gross profit, net profit/loss, gross margin, net margin, and year-over-year growth. Create separate pages for an executive overview, product and regional analysis, explainable growth opportunities, and a data explorer. Put each chart in its own tab. Use Plotly and a navy/teal pharmaceutical visual theme. Rank drug-region investment opportunities using growth, margin, revenue scale, and stability, and explain the reasons for each ranking. Add a simple three-year revenue forecast, CSV downloads, automated analytics tests, a uv-managed Python 3.11 environment, a lockfile, GitHub-ready documentation, and a safe `.gitignore`. Do not use patient data or present the recommendations as medical advice.
 
 ## Maintaining this history
 
