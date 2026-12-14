@@ -206,6 +206,18 @@ No GitHub remote was configured or pushed during this work.
 - Added explicit high-contrast navy styling for main-view Streamlit subheadings.
 - Applied full opacity and heavier font weight to improve readability.
 
+## 11. Caption and chart-tab contrast correction
+
+### Prompt
+
+> Correct the remaining pale labels shown in the dashboard screenshot.
+
+### Result
+
+- Added explicit dark styling for main-view helper captions.
+- Added accessible text colors for active, inactive, and hovered chart tabs.
+- Changed the active-tab indicator from the inherited red theme color to the dashboard's teal accent.
+
 ## Reproducing the environment
 
 After cloning the repository:

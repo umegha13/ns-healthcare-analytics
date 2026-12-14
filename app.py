@@ -108,7 +108,36 @@ def inject_styles() -> None:
             opacity: 1 !important;
             font-weight: 650 !important;
         }
-        button[data-baseweb="tab"] { font-weight: 650; }
+        [data-testid="stMain"] [data-testid="stCaptionContainer"],
+        [data-testid="stMain"] [data-testid="stCaptionContainer"] p {
+            color: #526474 !important;
+            opacity: 1 !important;
+            font-weight: 550 !important;
+        }
+        button[data-baseweb="tab"] {
+            color: #526474 !important;
+            opacity: 1 !important;
+            font-weight: 650 !important;
+        }
+        button[data-baseweb="tab"] p,
+        button[data-baseweb="tab"] span {
+            color: inherit !important;
+            opacity: 1 !important;
+            font-weight: inherit !important;
+        }
+        button[data-baseweb="tab"][aria-selected="false"] {
+            color: #526474 !important;
+        }
+        button[data-baseweb="tab"][aria-selected="true"] {
+            color: #087f75 !important;
+        }
+        button[data-baseweb="tab"]:hover {
+            color: var(--navy) !important;
+            background: #e7f3f3 !important;
+        }
+        [data-baseweb="tab-highlight"] {
+            background-color: var(--teal) !important;
+        }
         .recommendation-card {
             background: white;
             border: 1px solid var(--border);
